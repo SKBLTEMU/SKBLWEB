@@ -98,8 +98,8 @@ footer{margin-top:44px;padding:32px 16px;text-align:center;background:var(--wall
 <li>Games are 3 innings. Tied games go to extra innings.</li>
 </ul>
 <p><a href="https://docs.google.com/document/d/10GUuXiqIDCYqlXbARDkTTR30alU2f5H8cIPBBH94h5k/edit?usp=drivesdk" target="_blank" rel="noopener" style="color:inherit">Read the full SKBL game rules</a></p></section>
-<section id="players"><h2>Top players</h2>
-<ol><li>Welp</li><li>ChrisJoesph</li><li>Fish</li><li>Sharky</li><li>D1SMANTLE</li><li>Winterx</li><li>TEMU TECCA</li><li>Bingo</li><li>22:13</li><li>Voidonyt21</li></ol></section>
+<section id="players"><h2>Known players</h2>
+<ul><li>Winterx</li><li>Voidonyt21</li><li>Fish</li><li>Welp</li><li>Sharky</li><li>ChrisJoesph</li><li>D1SMANTLE</li><li>Bingo</li><li>TEMU TECCA</li><li>22:13</li></ul></section>
 <section><h2>Hall of Fame</h2>
 <ul><li>Chris</li><li>Welp</li></ul></section>
 <section><h2>Best team of all time</h2><div class="team" style="--c:#f6c431"><strong>Boston Thunder</strong><span>Shut down after Season 4</span></div></section>
@@ -120,6 +120,52 @@ var text='My SKBL Season 5 prediction:\n'+v.map(function(t,i){return (i+1)+'. '+
 function manual(){out.hidden=false;out.value=text;out.select();msg.textContent='Copy the text below, then paste it in the Discord.'}
 try{navigator.clipboard.writeText(text).then(function(){msg.textContent='Copied. Paste it in the Discord.'},manual)}catch(e){manual()}
 };
+})();
+</script>
+</section>
+<section id="awards"><h2>Predict the awards</h2><p>Pick your Season 5 winners, copy them, then paste them in the Discord.</p>
+<div id="awardpicks"></div>
+<button class="btn" id="awardcopy">Copy my award picks</button>
+<p id="awardmsg" role="status"></p>
+<textarea id="awardout" rows="6" readonly hidden style="width:100%;font:inherit"></textarea>
+<script>
+(function(){
+function start(){
+var awards=['World Series MVP','Manager of the Year','Player of the Year','Cy Young','Golden Boot','Play of the Year','Best Fielder','Silver Slugger','Rookie of the Year','All Rounder','Speed Demon','Clutch Performer'];
+var box=document.getElementById('awardpicks'),msg=document.getElementById('awardmsg'),out=document.getElementById('awardout');
+var rosters=[].map.call(document.querySelectorAll('.page'),function(p){return{team:p.querySelector('h2').textContent,players:[].map.call(p.querySelectorAll('li'),function(li){return li.textContent})}});
+var picks=awards.map(function(a){var l=document.createElement('label'),s=document.createElement('select');l.textContent=a;l.style.cssText='display:block;font-weight:600;margin:10px 0';s.style.cssText='display:block;width:100%;font:inherit;padding:10px';s.add(new Option('Choose a winner',''));if(a==='Manager of the Year'){[].forEach.call(document.querySelectorAll('.teams .team'),function(t){var n=t.querySelector('span').textContent.replace('Owner: ','')+' ('+t.querySelector('strong').textContent+')';s.add(new Option(n,n))})}else rosters.forEach(function(r){var g=document.createElement('optgroup');g.label=r.team;r.players.forEach(function(n){g.appendChild(new Option(n,n+' ('+r.team+')'))});s.appendChild(g)});l.appendChild(s);box.appendChild(l);return s});
+document.getElementById('awardcopy').onclick=function(){
+if(picks.some(function(s){return !s.value})){msg.textContent='Pick a winner for every award.';return}
+var text='My SKBL Season 5 award predictions:\n'+picks.map(function(s,i){return awards[i]+': '+s.value}).join('\n');
+function manual(){out.hidden=false;out.value=text;out.select();msg.textContent='Copy the text below, then paste it in the Discord.'}
+try{navigator.clipboard.writeText(text).then(function(){msg.textContent='Copied. Paste it in the Discord.'},manual)}catch(e){manual()}
+};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</section>
+<section id="top10"><h2>Pick your top 10</h2><p>Rank your ten best players, copy your list, then paste it in the Discord.</p>
+<div id="toppicks"></div>
+<button class="btn" id="topcopy">Copy my top 10</button>
+<p id="topmsg" role="status"></p>
+<textarea id="topout" rows="11" readonly hidden style="width:100%;font:inherit"></textarea>
+<script>
+(function(){
+function start(){
+var box=document.getElementById('toppicks'),msg=document.getElementById('topmsg'),out=document.getElementById('topout');
+var picks=[];
+for(var i=1;i<=10;i++){var l=document.createElement('label'),s=document.createElement('select');l.textContent='Number '+i;l.style.cssText='display:block;font-weight:600;margin:10px 0';s.style.cssText='display:block;width:100%;font:inherit;padding:10px';s.add(new Option('Choose a player',''));[].forEach.call(document.querySelectorAll('.page'),function(p){var g=document.createElement('optgroup');g.label=p.querySelector('h2').textContent;[].forEach.call(p.querySelectorAll('li'),function(li){g.appendChild(new Option(li.textContent,li.textContent))});s.appendChild(g)});l.appendChild(s);box.appendChild(l);picks.push(s)}
+document.getElementById('topcopy').onclick=function(){
+var v=picks.map(function(s){return s.value});
+if(v.indexOf('')>-1||new Set(v).size<v.length){msg.textContent='Pick ten different players.';return}
+var text='My SKBL top 10:\n'+v.map(function(n,i){return (i+1)+'. '+n}).join('\n');
+function manual(){out.hidden=false;out.value=text;out.select();msg.textContent='Copy the text below, then paste it in the Discord.'}
+try{navigator.clipboard.writeText(text).then(function(){msg.textContent='Copied. Paste it in the Discord.'},manual)}catch(e){manual()}
+};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
 </section>
