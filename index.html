@@ -184,5 +184,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="page" id="baltimore-bullets"><a class="btn" href="#teams">Back to teams</a><div class="team" style="--c:#7c3aed;--d:#000000"><h2>Baltimore Bullets</h2><p>Division: 1<br>Owner: TEMU_TECCA<br>Championships: Season 4</p><h2>Roster</h2><ul><li>Big papi Bal / fi</li><li>D1SMANTLE</li><li>fish.</li><li>Hiedanut</li><li>Eliot</li><li>JOLLY O Da Goat</li><li>TEMU_TECCA</li><li>Voidonyt21</li></ul></div></div>
 <div class="page" id="kc-mavericks"><a class="btn" href="#teams">Back to teams</a><div class="team" style="--c:#f97316;--d:#000000"><h2>KC Mavericks</h2><p>Division: 1<br>Owner: KC_Aviation<br>Championships: None listed yet</p><h2>Roster</h2><ul><li>OLISE</li><li>MAVS2TUFF</li><li>Kc nitro</li><li>ArcadeVR JR</li><li>BDAXX</li><li>KC_Aviation</li><li>LBeard0320</li><li>Yulio</li></ul></div></div>
 <footer>A community league, not affiliated with the makers of VRFS.</footer>
+<script>
+fetch('standings.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(data){
+if(!data)return;
+var rows=[].slice.call(document.querySelectorAll('#standings tr')).slice(1);
+data.forEach(function(d,n){
+var tr=rows.filter(function(r){return r.cells[1].textContent.trim()===d.team})[0];
+if(!tr)return;
+[d.p,d.w,d.d,d.l,d.rd>0?'+'+d.rd:d.rd,d.pts].forEach(function(v,i){tr.cells[i+2].textContent=v});
+tr.cells[0].textContent=n+1;
+tr.parentNode.appendChild(tr);
+});
+}).catch(function(){});
+</script>
 </body>
 </html>
