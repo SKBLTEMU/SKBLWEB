@@ -82,7 +82,7 @@ footer{margin-top:44px;padding:32px 16px;text-align:center;background:var(--wall
 </header>
 <aside class="off"><h2>Off season: Season 5 coming soon</h2><a class="btn" href="https://discord.gg/Z5yt9m6rN" target="_blank" rel="noopener">Get updates on Discord</a></aside>
 <main>
-<section id="teams"><h2>Division 1 teams</h2><div class="teams"><div class="team" style="--c:#ffffff;--d:#1d6fd1"><strong>Miami Hammerheads</strong><span>Owner: Winterx</span><br><a href="#miami-hammerheads" style="color:inherit">View roster</a></div><div class="team" style="--c:#ef4444"><strong>Atlanta Aces</strong><span>Owner: Jolly MegaKnight</span><br><a href="#atlanta-aces" style="color:inherit">View roster</a></div><div class="team" style="--c:#2f8cff;--d:#ff4fb3"><strong>North Dakota Arctic Monkeys</strong><span>Owner: Demidov</span><br><a href="#north-dakota-arctic-monkeys" style="color:inherit">View roster</a></div><div class="team" style="--c:#7c3aed;--d:#000000"><strong>Baltimore Bullets</strong><span>Owner: TEMU_TECCA</span><br><a href="#baltimore-bullets" style="color:inherit">View roster</a></div><div class="team" style="--c:#f97316;--d:#000000"><strong>KC Mavericks</strong><span>Owner: KC_Aviation</span><br><a href="#kc-mavericks" style="color:inherit">View roster</a></div></div></section>
+<section id="teams"><h2>Division 1 teams</h2><div class="teams"><div class="team" style="--c:#ffffff;--d:#1d6fd1"><strong>Miami Hammerheads</strong><span>Owner: Winterx</span><br><a href="#miami-hammerheads" style="color:inherit">View roster</a></div><div class="team" style="--c:#ef4444"><strong>Atlanta Aces</strong><span>Owner: Jolly MegaKnight</span><br><a href="#atlanta-aces" style="color:inherit">View roster</a></div><div class="team" style="--c:#2f8cff;--d:#ff4fb3"><strong>North Dakota Arctic Monkeys</strong><span>Owner: Demidov</span><br><a href="#north-dakota-arctic-monkeys" style="color:inherit">View roster</a></div><div class="team" style="--c:#7c3aed;--d:#000000"><strong>Baltimore Bullets</strong><span>Owner: TEMU_TECCA</span><br><a href="#baltimore-bullets" style="color:inherit">View roster</a></div><div class="team" style="--c:#f97316;--d:#000000"><strong>KC Mavericks</strong><span>Owner: KC_Aviation</span><br><a href="#kc-mavericks" style="color:inherit">View roster</a></div><div class="team" style="--c:#ff2e97;--d:#0b2a6f"><strong>Miami Sharks</strong><span>Owner: Benny222</span><br><a href="#miami-sharks" style="color:inherit">View roster</a></div></div></section>
 <section><h2>Division 2</h2><div class="team" style="--c:#c4141c"><strong>Coming soon 👀</strong></div></section>
 <section id="standings"><h2>Standings</h2>
 <div class="scroll"><table>
@@ -92,6 +92,7 @@ footer{margin-top:44px;padding:32px 16px;text-align:center;background:var(--wall
 <tr><td>3</td><td><i style="background:linear-gradient(#2f8cff 50%,#ff4fb3 50%)"></i>North Dakota Arctic Monkeys</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>4</td><td><i style="background:linear-gradient(#7c3aed 50%,#000 50%)"></i>Baltimore Bullets</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>5</td><td><i style="background:linear-gradient(#f97316 50%,#000 50%)"></i>KC Mavericks</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>6</td><td><i style="background:linear-gradient(#ff2e97 50%,#0b2a6f 50%)"></i>Miami Sharks</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 </table></div></section>
 <section id="rules"><h2>Rules</h2><ul>
 <li>Throw the ball however you like, as long as it’s in the strike zone. Sidearm and other illegal pitches aren’t allowed.</li>
@@ -110,7 +111,7 @@ footer{margin-top:44px;padding:32px 16px;text-align:center;background:var(--wall
 <textarea id="out" rows="6" readonly hidden style="width:100%;font:inherit"></textarea>
 <script>
 (function(){
-var teams=['Miami Hammerheads','Atlanta Aces','North Dakota Arctic Monkeys','Baltimore Bullets','KC Mavericks'];
+var teams=['Miami Hammerheads','Atlanta Aces','North Dakota Arctic Monkeys','Baltimore Bullets','KC Mavericks','Miami Sharks'];
 var box=document.getElementById('picks'),msg=document.getElementById('msg'),out=document.getElementById('out');
 var picks=teams.map(function(_,i){var l=document.createElement('label'),s=document.createElement('select');l.textContent=(i+1)+'. ';s.style.cssText='font:inherit;padding:10px;width:85%;margin:4px 0';s.add(new Option('Choose a team',''));teams.forEach(function(t){s.add(new Option(t,t))});l.style.display='block';l.appendChild(s);box.appendChild(l);return s});
 document.getElementById('copy').onclick=function(){
@@ -183,6 +184,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="page" id="north-dakota-arctic-monkeys"><a class="btn" href="#teams">Back to teams</a><div class="team" style="--c:#2f8cff;--d:#ff4fb3"><h2>North Dakota Arctic Monkeys</h2><p>Division: 1<br>Owner: Demidov<br>Championships: None listed yet</p><h2>Roster</h2><ul><li>Demidov</li><li>Luka</li></ul></div></div>
 <div class="page" id="baltimore-bullets"><a class="btn" href="#teams">Back to teams</a><div class="team" style="--c:#7c3aed;--d:#000000"><h2>Baltimore Bullets</h2><p>Division: 1<br>Owner: TEMU_TECCA<br>Championships: Season 4</p><h2>Roster</h2><ul><li>Big papi Bal / fi</li><li>D1SMANTLE</li><li>fish.</li><li>Hiedanut</li><li>Eliot</li><li>JOLLY O Da Goat</li><li>TEMU_TECCA</li><li>Voidonyt21</li></ul></div></div>
 <div class="page" id="kc-mavericks"><a class="btn" href="#teams">Back to teams</a><div class="team" style="--c:#f97316;--d:#000000"><h2>KC Mavericks</h2><p>Division: 1<br>Owner: KC_Aviation<br>Championships: None listed yet</p><h2>Roster</h2><ul><li>OLISE</li><li>MAVS2TUFF</li><li>Kc nitro</li><li>ArcadeVR JR</li><li>BDAXX</li><li>KC_Aviation</li><li>LBeard0320</li><li>Yulio</li></ul></div></div>
+<div class="page" id="miami-sharks"><a class="btn" href="#teams">Back to teams</a><div class="team" style="--c:#ff2e97;--d:#0b2a6f"><h2>Miami Sharks</h2><p>Division: 1<br>Owner: Benny222<br>Championships: None listed yet</p><h2>Roster</h2><ul><li>Benny222</li></ul></div></div>
 <footer>A community league, not affiliated with the makers of VRFS.</footer>
 <script>
 fetch('standings.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(data){
@@ -194,6 +196,13 @@ if(!tr)return;
 [d.p,d.w,d.d,d.l,d.rd>0?'+'+d.rd:d.rd,d.pts].forEach(function(v,i){tr.cells[i+2].textContent=v});
 tr.cells[0].textContent=n+1;
 tr.parentNode.appendChild(tr);
+});
+var n=data.length;
+rows.forEach(function(r){
+var name=r.cells[1].textContent.trim();
+if(data.some(function(d){return d.team===name}))return;
+r.cells[0].textContent=++n;
+r.parentNode.appendChild(r);
 });
 }).catch(function(){});
 </script>
